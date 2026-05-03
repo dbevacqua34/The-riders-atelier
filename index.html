@@ -1,0 +1,1738 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Riders Atelier Switzerland</title>
+  <meta name="description" content="Massgeschneiderte Motorradanzüge, Stiefel und Handschuhe – The Riders Atelier Switzerland" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,500;0,700;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Variables ── */
+    :root {
+      --bg:        #0E0903;
+      --bg2:       #181209;
+      --bg3:       #221A0C;
+      --gold:      #8B7A50;
+      --gold-lt:   #B09A68;
+      --gold-dk:   #5A4E35;
+      --text:      #F0E8D8;
+      --text-m:    #9A8C74;
+      --border:    #2E2410;
+      --border-g:  #5A4A30;
+      --r:         8px;
+      --trans:     0.25s ease;
+    }
+
+    /* ── Reset ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Jost', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      font-size: 16px;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button { cursor: pointer; border: none; background: none; font-family: inherit; }
+    input, textarea, select { font-family: inherit; }
+
+    /* ── Typography ── */
+    h1, h2, h3, h4 { font-family: 'Bodoni Moda', serif; font-weight: 500; letter-spacing: 0.04em; }
+    .section-label {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.75rem;
+    }
+    .section-title {
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+    .section-subtitle {
+      color: var(--text-m);
+      font-size: 1.05rem;
+      max-width: 560px;
+      line-height: 1.7;
+    }
+
+    /* ── Layout ── */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+    section { padding: 6rem 0; }
+
+    /* ── Gold divider ── */
+    .gold-line {
+      width: 0; height: 2px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-lt));
+      margin: 1.5rem 0;
+      transition: width 0.6s ease-out;
+    }
+    .gold-line.visible { width: 60px; }
+
+    /* ══════════════════════════════════
+       NAVBAR
+    ══════════════════════════════════ */
+    #navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 1rem 0;
+      transition: background var(--trans), box-shadow var(--trans), padding var(--trans);
+    }
+    #navbar.scrolled {
+      background: rgba(14, 9, 3, 0.96);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 1px 0 var(--border);
+      padding: 0.6rem 0;
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      max-width: 1200px; margin: 0 auto; padding: 0 1.5rem;
+    }
+    .nav-logo img { height: 44px; width: auto; }
+    .nav-links {
+      display: flex; gap: 2rem; list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.8rem; font-weight: 500;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--text-m);
+      transition: color var(--trans);
+    }
+    .nav-links a:hover { color: var(--gold-lt); }
+
+    .nav-right { display: flex; align-items: center; gap: 1rem; }
+
+    /* Language switcher */
+    .lang-switcher { position: relative; }
+    .lang-btn {
+      display: flex; align-items: center; gap: 0.4rem;
+      font-size: 0.75rem; font-weight: 600;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--text-m);
+      padding: 0.4rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      transition: color var(--trans), border-color var(--trans);
+      cursor: pointer;
+    }
+    .lang-btn:hover { color: var(--gold-lt); border-color: var(--gold-dk); }
+    .lang-dropdown {
+      display: none; position: absolute; top: calc(100% + 0.5rem); right: 0;
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: var(--r); overflow: hidden; min-width: 120px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+    }
+    .lang-dropdown.open { display: block; }
+    .lang-dropdown button {
+      display: block; width: 100%;
+      padding: 0.65rem 1rem; text-align: left;
+      font-size: 0.8rem; font-weight: 500;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--text-m);
+      transition: background var(--trans), color var(--trans);
+    }
+    .lang-dropdown button:hover,
+    .lang-dropdown button.active { background: var(--bg3); color: var(--gold-lt); }
+
+    /* Hamburger */
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      padding: 0.4rem; cursor: pointer;
+    }
+    .hamburger span {
+      display: block; width: 22px; height: 2px;
+      background: var(--text-m);
+      transition: transform var(--trans), opacity var(--trans);
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Mobile menu */
+    .mobile-menu {
+      display: none; position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(14, 9, 3, 0.98);
+      flex-direction: column; align-items: center; justify-content: center;
+      gap: 2rem; z-index: 99;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-family: 'Bodoni Moda', serif;
+      font-size: 2rem; color: var(--text-m);
+      transition: color var(--trans);
+    }
+    .mobile-menu a:hover { color: var(--gold-lt); }
+    .mobile-lang { display: flex; gap: 1rem; margin-top: 1rem; }
+    .mobile-lang button {
+      font-size: 0.8rem; font-weight: 600;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--text-m); padding: 0.4rem 0.75rem;
+      border: 1px solid var(--border); border-radius: var(--r);
+      transition: color var(--trans), border-color var(--trans);
+    }
+    .mobile-lang button:hover,
+    .mobile-lang button.active { color: var(--gold-lt); border-color: var(--gold-dk); }
+
+    /* ══════════════════════════════════
+       HERO
+    ══════════════════════════════════ */
+    #home {
+      min-height: 100vh; padding: 0;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      position: relative; text-align: center;
+      background: radial-gradient(ellipse at 50% 40%, #1C1409 0%, #0A0600 70%);
+      overflow: hidden;
+    }
+    .hero-bg-lines {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 60px 60px;
+      opacity: 0.3;
+    }
+    .hero-glow {
+      position: absolute; top: 20%; left: 50%;
+      transform: translateX(-50%);
+      width: 600px; height: 400px;
+      background: radial-gradient(ellipse, rgba(139,122,80,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-content { position: relative; z-index: 2; padding: 2rem 1.5rem; }
+    .hero-logo {
+      width: min(480px, 80vw);
+      margin: 0 auto 2.5rem;
+      filter: drop-shadow(0 0 40px rgba(139,122,80,0.25));
+      animation: heroFade 1.2s ease forwards;
+    }
+    @keyframes heroFade {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .hero-tagline {
+      font-size: clamp(1.6rem, 5vw, 3.2rem);
+      color: var(--gold-lt);
+      letter-spacing: 0.08em;
+      margin-bottom: 1rem;
+      animation: heroFade 1.2s 0.2s ease both;
+    }
+    .hero-subtitle {
+      font-family: 'Jost', sans-serif;
+      font-size: clamp(0.9rem, 2vw, 1.15rem);
+      font-weight: 300;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-m);
+      margin-bottom: 3rem;
+      animation: heroFade 1.2s 0.35s ease both;
+    }
+    .hero-btns {
+      display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+      animation: heroFade 1.2s 0.5s ease both;
+    }
+    .btn-gold {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.85rem 2rem;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-lt) 100%);
+      color: #0E0903;
+      font-weight: 600; font-size: 0.8rem;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      border-radius: var(--r);
+      transition: opacity var(--trans), transform var(--trans), box-shadow var(--trans);
+      box-shadow: 0 4px 20px rgba(139,122,80,0.3);
+    }
+    .btn-gold:hover {
+      opacity: 0.9; transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(139,122,80,0.4);
+    }
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.85rem 2rem;
+      border: 1px solid var(--border-g);
+      color: var(--gold);
+      font-weight: 500; font-size: 0.8rem;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      border-radius: var(--r);
+      transition: background var(--trans), border-color var(--trans), color var(--trans);
+    }
+    .btn-outline:hover {
+      background: var(--bg3); border-color: var(--gold); color: var(--gold-lt);
+    }
+    .hero-scroll {
+      position: absolute; bottom: 2rem; left: 50%;
+      transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    }
+    .hero-scroll span {
+      font-size: 0.65rem; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--gold-dk);
+    }
+    .scroll-line {
+      width: 1px; height: 40px;
+      background: linear-gradient(var(--gold-dk), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.4; transform: scaleY(1); }
+      50%       { opacity: 1;   transform: scaleY(1.1); }
+    }
+
+    /* ══════════════════════════════════
+       SERVICES
+    ══════════════════════════════════ */
+    #services { background: var(--bg); }
+    .services-head { margin-bottom: 3.5rem; }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+    .service-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+      transition: border-color var(--trans), transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: default;
+    }
+    .service-card:hover {
+      border-color: var(--gold-dk);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.3), 0 0 0 1px var(--gold-dk);
+    }
+    .service-icon {
+      width: 52px; height: 52px;
+      background: var(--bg3);
+      border: 1px solid var(--border-g);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1.5rem;
+    }
+    .service-icon svg { width: 26px; height: 26px; stroke: var(--gold); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    .service-card h3 {
+      font-size: 1.25rem; margin-bottom: 0.75rem; color: var(--gold-lt);
+    }
+    .service-card p { color: var(--text-m); font-size: 0.95rem; line-height: 1.65; }
+
+    /* ══════════════════════════════════
+       PROCESS
+    ══════════════════════════════════ */
+    #process { background: var(--bg2); }
+    .process-head { margin-bottom: 3.5rem; }
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+    .process-step {
+      position: relative; padding: 2rem;
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 12px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color var(--trans);
+    }
+    .process-step:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+      border-color: var(--gold-dk);
+    }
+    .step-number {
+      font-family: 'Bodoni Moda', serif;
+      font-size: 3.5rem; font-weight: 700;
+      color: var(--bg3);
+      line-height: 1;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, var(--gold-dk), var(--bg3));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .process-step h3 { font-size: 1.1rem; margin-bottom: 0.6rem; color: var(--gold-lt); }
+    .process-step p { color: var(--text-m); font-size: 0.9rem; line-height: 1.65; }
+    .process-connector {
+      display: none;
+      position: absolute; top: 50%; right: -0.85rem;
+      width: 1.7rem; height: 1px;
+      background: var(--border-g); z-index: 1;
+    }
+
+    /* ══════════════════════════════════
+       CONFIGURATOR
+    ══════════════════════════════════ */
+    #configurator { background: var(--bg); }
+    .config-head { margin-bottom: 3rem; }
+    .config-wrapper {
+      max-width: 780px; margin: 0 auto;
+    }
+
+    /* Progress bar */
+    .config-progress {
+      display: flex; gap: 0; margin-bottom: 2.5rem;
+      border: 1px solid var(--border); border-radius: 10px; overflow: hidden;
+    }
+    .progress-step {
+      flex: 1; padding: 0.85rem 0.5rem;
+      text-align: center;
+      font-size: 0.7rem; font-weight: 600;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--text-m);
+      background: var(--bg2);
+      border-right: 1px solid var(--border);
+      transition: background var(--trans), color var(--trans);
+      cursor: pointer;
+    }
+    .progress-step:last-child { border-right: none; }
+    .progress-step.active { background: var(--bg3); color: var(--gold-lt); }
+    .progress-step.done  { background: var(--bg3); color: var(--gold-dk); }
+
+    /* Step panels */
+    .config-panel { display: none; }
+    .config-panel.active { display: block; }
+    .step-title {
+      font-family: 'Bodoni Moda', serif;
+      font-size: 1.5rem; margin-bottom: 1.75rem; color: var(--text);
+    }
+
+    /* Product selection */
+    .product-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 1rem; margin-bottom: 2rem;
+    }
+    .product-option {
+      position: relative;
+    }
+    .product-option input[type="checkbox"] {
+      position: absolute; opacity: 0; width: 0; height: 0;
+    }
+    .product-label {
+      display: flex; align-items: center; gap: 1rem;
+      padding: 1.25rem 1.5rem;
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: var(--r); cursor: pointer;
+      transition: border-color var(--trans), background var(--trans);
+    }
+    .product-option input:checked + .product-label {
+      border-color: var(--gold); background: var(--bg3);
+    }
+    .product-label svg { width: 24px; height: 24px; stroke: var(--gold); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+    .product-label-text { font-size: 0.9rem; font-weight: 500; color: var(--text); }
+
+    /* Leather selection */
+    .leather-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 1rem; margin-bottom: 2rem;
+    }
+    .leather-option input[type="radio"] {
+      position: absolute; opacity: 0; width: 0; height: 0;
+    }
+    .leather-option { position: relative; }
+    .leather-label {
+      display: block; padding: 1.25rem 1.5rem;
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: var(--r); cursor: pointer;
+      transition: border-color var(--trans), background var(--trans);
+    }
+    .leather-option input:checked + .leather-label {
+      border-color: var(--gold); background: var(--bg3);
+    }
+    .leather-name { font-size: 0.95rem; font-weight: 500; color: var(--text); margin-bottom: 0.2rem; }
+    .leather-desc { font-size: 0.8rem; color: var(--text-m); }
+
+    /* Color pickers */
+    .color-row { display: flex; flex-direction: column; gap: 1.25rem; margin-bottom: 1.75rem; }
+    .color-field label {
+      display: block; font-size: 0.75rem; font-weight: 600;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--text-m); margin-bottom: 0.5rem;
+    }
+    .color-picker-row { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+    .color-swatch {
+      width: 28px; height: 28px; border-radius: 50%;
+      cursor: pointer; border: 2px solid transparent;
+      transition: transform 0.15s, border-color 0.15s;
+      flex-shrink: 0;
+    }
+    .color-swatch:hover { transform: scale(1.15); }
+    .color-swatch.selected { border-color: var(--gold-lt); }
+    input[type="color"] {
+      width: 36px; height: 36px;
+      border: 1px solid var(--border-g); border-radius: 50%;
+      padding: 2px; background: var(--bg2); cursor: pointer;
+    }
+
+    /* Form fields */
+    .form-group { margin-bottom: 1.25rem; }
+    .form-group label {
+      display: block; font-size: 0.75rem; font-weight: 600;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--text-m); margin-bottom: 0.5rem;
+    }
+    .form-group input,
+    .form-group textarea {
+      width: 100%; padding: 0.85rem 1rem;
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: var(--r); color: var(--text);
+      font-size: 0.95rem; transition: border-color var(--trans);
+    }
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none; border-color: var(--gold-dk);
+    }
+    .form-group textarea { min-height: 120px; resize: vertical; }
+    input::placeholder, textarea::placeholder { color: var(--gold-dk); }
+
+    /* File upload */
+    .upload-zone {
+      border: 1.5px dashed var(--border-g);
+      border-radius: var(--r); padding: 2.5rem 1.5rem;
+      text-align: center; cursor: pointer;
+      transition: border-color var(--trans), background var(--trans);
+      margin-bottom: 1.25rem;
+    }
+    .upload-zone:hover, .upload-zone.drag-over {
+      border-color: var(--gold); background: var(--bg3);
+    }
+    .upload-zone svg { width: 36px; height: 36px; stroke: var(--gold-dk); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; margin: 0 auto 0.75rem; }
+    .upload-zone p { color: var(--text-m); font-size: 0.9rem; margin-bottom: 0.5rem; }
+    .upload-zone .upload-btn-text {
+      display: inline-block; padding: 0.5rem 1.25rem;
+      border: 1px solid var(--border-g); border-radius: var(--r);
+      font-size: 0.8rem; font-weight: 500; color: var(--gold);
+      margin-bottom: 0.5rem;
+      transition: border-color var(--trans), background var(--trans);
+    }
+    .upload-zone:hover .upload-btn-text { border-color: var(--gold); background: var(--bg3); }
+    .upload-zone small { color: var(--gold-dk); font-size: 0.75rem; }
+    #fileInput { display: none; }
+    .file-preview {
+      display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.25rem;
+    }
+    .file-thumb {
+      width: 80px; height: 80px; border-radius: 6px;
+      object-fit: cover; border: 1px solid var(--border-g);
+    }
+    .file-name {
+      display: flex; align-items: center; gap: 0.5rem;
+      padding: 0.4rem 0.75rem;
+      background: var(--bg3); border: 1px solid var(--border);
+      border-radius: 4px; font-size: 0.75rem; color: var(--text-m);
+    }
+
+    /* Form nav buttons */
+    .form-nav {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-top: 2rem; padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+    .btn-back {
+      padding: 0.75rem 1.5rem;
+      border: 1px solid var(--border); border-radius: var(--r);
+      color: var(--text-m); font-size: 0.8rem;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      transition: border-color var(--trans), color var(--trans);
+    }
+    .btn-back:hover { border-color: var(--gold-dk); color: var(--text); }
+    .btn-next {
+      padding: 0.85rem 2rem;
+      background: linear-gradient(135deg, var(--gold), var(--gold-lt));
+      color: #0E0903; font-weight: 600; font-size: 0.8rem;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      border-radius: var(--r);
+      transition: opacity var(--trans), transform var(--trans);
+    }
+    .btn-next:hover { opacity: 0.88; transform: translateY(-1px); }
+
+    /* Privacy note */
+    .privacy-note {
+      font-size: 0.75rem; color: var(--gold-dk);
+      letter-spacing: 0.05em; margin-top: 0.75rem;
+    }
+
+    /* Success state */
+    .config-success {
+      display: none; text-align: center; padding: 3rem 2rem;
+    }
+    .config-success.show { display: block; }
+    .success-icon {
+      width: 72px; height: 72px;
+      background: var(--bg3); border: 1px solid var(--gold-dk);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 1.5rem;
+    }
+    .success-icon svg { width: 36px; height: 36px; stroke: var(--gold); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    .success-title { font-size: 2rem; color: var(--gold-lt); margin-bottom: 1rem; }
+    .success-desc { color: var(--text-m); max-width: 480px; margin: 0 auto; line-height: 1.7; }
+
+    /* ══════════════════════════════════
+       SHOWROOM
+    ══════════════════════════════════ */
+    #showroom { background: var(--bg2); }
+    .showroom-head { margin-bottom: 3rem; }
+    .showroom-placeholder {
+      border: 1.5px dashed var(--border-g);
+      border-radius: 16px; padding: 5rem 2rem;
+      text-align: center;
+    }
+    .showroom-placeholder svg { width: 52px; height: 52px; stroke: var(--gold-dk); fill: none; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; margin: 0 auto 1.5rem; }
+    .showroom-placeholder h3 { font-size: 2rem; color: var(--gold); margin-bottom: 0.75rem; }
+    .showroom-placeholder p { color: var(--text-m); max-width: 440px; margin: 0 auto; font-size: 0.95rem; line-height: 1.65; }
+
+    /* ══════════════════════════════════
+       CONTACT
+    ══════════════════════════════════ */
+    #contact { background: var(--bg); }
+    .contact-inner {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 4rem; align-items: center;
+    }
+    .contact-card {
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: 16px; padding: 2.5rem;
+    }
+    .contact-card h3 { font-size: 1.1rem; color: var(--gold-lt); margin-bottom: 0.5rem; }
+    .contact-card p { color: var(--text-m); font-size: 0.9rem; line-height: 1.65; margin-bottom: 1.5rem; }
+    .contact-btns { display: flex; flex-direction: column; gap: 0.75rem; }
+    .btn-instagram {
+      display: flex; align-items: center; gap: 0.75rem;
+      padding: 0.85rem 1.5rem;
+      border: 1px solid var(--border-g); border-radius: var(--r);
+      color: var(--gold); font-size: 0.85rem; font-weight: 500;
+      transition: background var(--trans), border-color var(--trans), color var(--trans);
+    }
+    .btn-instagram:hover { background: var(--bg3); border-color: var(--gold); color: var(--gold-lt); }
+    .btn-instagram svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    .price-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.6rem 1rem;
+      background: var(--bg3); border: 1px solid var(--gold-dk);
+      border-radius: var(--r); margin-bottom: 1.5rem;
+      font-size: 0.8rem; font-weight: 600;
+      letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold);
+    }
+
+    /* ══════════════════════════════════
+       FOOTER
+    ══════════════════════════════════ */
+    footer {
+      background: var(--bg2); border-top: 1px solid var(--border);
+      padding: 2.5rem 0;
+    }
+    .footer-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    footer img { height: 36px; width: auto; opacity: 0.75; }
+    .footer-text { color: var(--gold-dk); font-size: 0.75rem; letter-spacing: 0.08em; text-align: right; }
+    .footer-partner { color: var(--text-m); font-size: 0.75rem; margin-top: 0.25rem; }
+
+    /* ══════════════════════════════════
+       ANIMATIONS / INTERSECTION
+    ══════════════════════════════════ */
+    .fade-in {
+      opacity: 0; transform: translateY(36px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .fade-in, .gold-line { transition: none; }
+      .gold-line.visible { width: 60px; }
+      .hero-logo, .hero-tagline, .hero-subtitle, .hero-btns { animation: none; }
+      .service-card, .process-step { transition: border-color var(--trans); }
+    }
+
+    /* ══════════════════════════════════
+       RESPONSIVE
+    ══════════════════════════════════ */
+    @media (max-width: 900px) {
+      .contact-inner { grid-template-columns: 1fr; gap: 2rem; }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .product-grid, .leather-grid { grid-template-columns: 1fr; }
+      section { padding: 4rem 0; }
+      .config-progress .progress-step span.label { display: none; }
+    }
+    @media (max-width: 480px) {
+      .hero-btns { flex-direction: column; align-items: center; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+      .footer-text { text-align: left; }
+    }
+
+    /* ── Copyright disclaimer ── */
+    .copyright-disclaimer {
+      display: flex; gap: 0.75rem; align-items: flex-start;
+      padding: 1rem 1.25rem;
+      background: var(--bg3); border: 1px solid var(--border-g);
+      border-radius: var(--r); margin-bottom: 1.25rem;
+    }
+    .copyright-disclaimer svg { flex-shrink: 0; margin-top: 0.15rem; }
+    .copyright-disclaimer p { font-size: 0.8rem; color: var(--text-m); line-height: 1.6; }
+
+    /* ── Body measurements step ── */
+    .measurements-intro {
+      font-size: 0.9rem; color: var(--text-m); line-height: 1.65;
+      padding: 1rem 1.25rem;
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: var(--r); margin-bottom: 1.5rem;
+    }
+    .measurements-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 1rem; margin-bottom: 1rem;
+    }
+    .measurement-row { display: flex; align-items: center; gap: 0.5rem; }
+    .measurement-row input {
+      flex: 1; padding: 0.85rem 1rem;
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: var(--r); color: var(--text);
+      font-size: 0.95rem; transition: border-color var(--trans);
+    }
+    .measurement-row input:focus { outline: none; border-color: var(--gold-dk); }
+    .measurement-unit { font-size: 0.85rem; color: var(--text-m); white-space: nowrap; }
+    .measurements-note { font-size: 0.75rem; color: var(--gold-dk); letter-spacing: 0.05em; margin-bottom: 1.25rem; }
+    .step-optional { font-size: 0.75rem; font-family: 'Jost', sans-serif; font-weight: 400; color: var(--text-m); }
+    @media (max-width: 600px) { .measurements-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+<!-- ════════ NAVBAR ════════ -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a class="nav-logo" href="#home" aria-label="The Riders Atelier – Home">
+      <img src="Logo/transparent_background/color1/full/color1_logo_transparent_background.png" alt="The Riders Atelier Switzerland Logo" />
+    </a>
+    <ul class="nav-links">
+      <li><a href="#home" data-i18n="nav.home">Startseite</a></li>
+      <li><a href="#services" data-i18n="nav.services">Angebot</a></li>
+      <li><a href="#process" data-i18n="nav.process">Ablauf</a></li>
+      <li><a href="#configurator" data-i18n="nav.configurator">Konfigurator</a></li>
+      <li><a href="#showroom" data-i18n="nav.showroom">Showroom</a></li>
+      <li><a href="#contact" data-i18n="nav.contact">Kontakt</a></li>
+    </ul>
+    <div class="nav-right">
+      <div class="lang-switcher">
+        <button class="lang-btn" id="langBtn" aria-haspopup="true" aria-expanded="false">
+          <span id="currentLang">DE</span>
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 4 6 8 10 4"/></svg>
+        </button>
+        <div class="lang-dropdown" id="langDropdown" role="menu">
+          <button onclick="setLang('de')" class="active" data-lang="de">Deutsch</button>
+          <button onclick="setLang('en')" data-lang="en">English</button>
+          <button onclick="setLang('fr')" data-lang="fr">Français</button>
+          <button onclick="setLang('it')" data-lang="it">Italiano</button>
+        </div>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Menü öffnen">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu" role="dialog" aria-label="Navigation">
+  <a href="#home"         onclick="closeMobile()" data-i18n="nav.home">Startseite</a>
+  <a href="#services"     onclick="closeMobile()" data-i18n="nav.services">Angebot</a>
+  <a href="#process"      onclick="closeMobile()" data-i18n="nav.process">Ablauf</a>
+  <a href="#configurator" onclick="closeMobile()" data-i18n="nav.configurator">Konfigurator</a>
+  <a href="#showroom"     onclick="closeMobile()" data-i18n="nav.showroom">Showroom</a>
+  <a href="#contact"      onclick="closeMobile()" data-i18n="nav.contact">Kontakt</a>
+  <div class="mobile-lang">
+    <button onclick="setLang('de');closeMobile()" data-mobile-lang="de">DE</button>
+    <button onclick="setLang('en');closeMobile()" data-mobile-lang="en">EN</button>
+    <button onclick="setLang('fr');closeMobile()" data-mobile-lang="fr">FR</button>
+    <button onclick="setLang('it');closeMobile()" data-mobile-lang="it">IT</button>
+  </div>
+</div>
+
+<!-- ════════ HERO ════════ -->
+<section id="home">
+  <div class="hero-bg-lines" aria-hidden="true"></div>
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="hero-content">
+    <img class="hero-logo"
+         src="Logo/black_background/full/color1-white_logo_dark_background.png"
+         alt="The Riders Atelier Switzerland" />
+    <h1 class="hero-tagline" data-i18n="hero.tagline">Massgeschneiderte Motorradausrüstung</h1>
+    <p class="hero-subtitle" data-i18n="hero.subtitle">Dein Traum. Unsere Beratung & Koordination. Produziert von Meracioussports.</p>
+    <div class="hero-btns">
+      <a href="#configurator" class="btn-gold" data-i18n="hero.cta">Jetzt konfigurieren</a>
+      <a href="#showroom" class="btn-outline" data-i18n="hero.showroom">Showroom ansehen</a>
+    </div>
+  </div>
+  <div class="hero-scroll" aria-hidden="true">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ════════ SERVICES ════════ -->
+<section id="services">
+  <div class="container">
+    <div class="services-head fade-in">
+      <p class="section-label" data-i18n="nav.services">Angebot</p>
+      <h2 class="section-title" data-i18n="services.title">Unser Angebot</h2>
+      <div class="gold-line"></div>
+      <p class="section-subtitle" data-i18n="services.subtitle">Jedes Stück wird nach deinen individuellen Wünschen und Massen gefertigt.</p>
+    </div>
+    <div class="services-grid">
+      <!-- 1-Teiler -->
+      <div class="service-card fade-in">
+        <div class="service-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 3c-1.5 0-2.8.6-3.8 1.6L5 8v4h2v8h10v-8h2V8l-3.2-3.4A5 5 0 0 0 12 3z"/><line x1="9" y1="8" x2="15" y2="8"/></svg>
+        </div>
+        <h3 data-i18n="services.suit1.title">1-Teiler Kombination</h3>
+        <p data-i18n="services.suit1.desc">Der klassische einteilige Motorradanzug – perfekte Passform, maximaler Schutz, dein einzigartiges Design.</p>
+      </div>
+      <!-- 2-Teiler -->
+      <div class="service-card fade-in">
+        <div class="service-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 3c-1.5 0-2.8.6-3.8 1.6L5 8v4h2v4h10v-4h2V8l-3.2-3.4A5 5 0 0 0 12 3z"/><rect x="7" y="14" width="10" height="6" rx="1"/></svg>
+        </div>
+        <h3 data-i18n="services.suit2.title">2-Teiler Kombination</h3>
+        <p data-i18n="services.suit2.desc">Flexibilität und Schutz vereint. Ober- und Unterteil getrennt tragbar, perfekt aufeinander abgestimmt.</p>
+      </div>
+      <!-- Stiefel -->
+      <div class="service-card fade-in">
+        <div class="service-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M7 21h10v-2H7zM6 19V9l2-2h4l2 4h4v8H6z"/><line x1="6" y1="15" x2="18" y2="15"/></svg>
+        </div>
+        <h3 data-i18n="services.boots.title">Motorradstiefel</h3>
+        <p data-i18n="services.boots.desc">Massgeschneiderte Lederstiefel, die zu deinem Anzug passen – Schutz und Stil in einem.</p>
+      </div>
+      <!-- Handschuhe -->
+      <div class="service-card fade-in">
+        <div class="service-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M18 11V8a2 2 0 0 0-4 0v3M14 8V5a2 2 0 0 0-4 0v6M10 6V5a2 2 0 0 0-4 0v8l-1-1a1.5 1.5 0 0 0-2 2l4 4a5 5 0 0 0 5 1h2a5 5 0 0 0 5-5v-3a2 2 0 0 0-4 0"/></svg>
+        </div>
+        <h3 data-i18n="services.gloves.title">Motorradhandschuhe</h3>
+        <p data-i18n="services.gloves.desc">Handgefertigte Lederhandschuhe, perfekt auf dein Outfit abgestimmt.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ PROCESS ════════ -->
+<section id="process">
+  <div class="container">
+    <div class="process-head fade-in">
+      <p class="section-label" data-i18n="nav.process">Ablauf</p>
+      <h2 class="section-title" data-i18n="process.title">So funktioniert's</h2>
+      <div class="gold-line"></div>
+      <p class="section-subtitle" data-i18n="process.subtitle">Von der Idee bis zum fertigen Produkt – wir begleiten dich durch jeden Schritt.</p>
+    </div>
+    <div class="process-grid">
+      <div class="process-step fade-in">
+        <div class="step-number">01</div>
+        <h3 data-i18n="process.step1.title">Beratung & Konfigurator</h3>
+        <p data-i18n="process.step1.desc">Teile uns deine Wünsche über den Konfigurator mit – Produkt, Leder, Farben und Design.</p>
+      </div>
+      <div class="process-step fade-in">
+        <div class="step-number">02</div>
+        <h3 data-i18n="process.step2.title">Design Abstimmung</h3>
+        <p data-i18n="process.step2.desc">Wir besprechen dein Design und stellen sicher, dass alles deinen Vorstellungen entspricht.</p>
+      </div>
+      <div class="process-step fade-in">
+        <div class="step-number">03</div>
+        <h3 data-i18n="process.step3.title">Massnahme beim Schneider</h3>
+        <p data-i18n="process.step3.desc">Du gehst zu unserem Schneider und wirst exakt ausgemessen – für eine perfekte Passform.</p>
+      </div>
+      <div class="process-step fade-in">
+        <div class="step-number">04</div>
+        <h3 data-i18n="process.step4.title">Produktion & Lieferung</h3>
+        <p data-i18n="process.step4.desc">Deine Bestellung geht zu Meracioussports ins Ausland. Nach der Fertigstellung liefern wir dir dein Traumstück.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ CONFIGURATOR ════════ -->
+<section id="configurator">
+  <div class="container">
+    <div class="config-head fade-in">
+      <p class="section-label" data-i18n="nav.configurator">Konfigurator</p>
+      <h2 class="section-title" data-i18n="config.title">Konfigurator</h2>
+      <div class="gold-line"></div>
+      <p class="section-subtitle" data-i18n="config.subtitle">Gestalte dein individuelles Motorradequipment</p>
+    </div>
+
+    <div class="config-wrapper fade-in">
+      <!-- Progress -->
+      <div class="config-progress" role="tablist">
+        <div class="progress-step active" onclick="goToStep(1)" role="tab" aria-selected="true">
+          <span class="label" data-i18n="config.step1">Produkt</span>
+        </div>
+        <div class="progress-step" onclick="goToStep(2)" role="tab">
+          <span class="label" data-i18n="config.step2">Material</span>
+        </div>
+        <div class="progress-step" onclick="goToStep(3)" role="tab">
+          <span class="label" data-i18n="config.step3">Design</span>
+        </div>
+        <div class="progress-step" onclick="goToStep(4)" role="tab">
+          <span class="label" data-i18n="config.step4">Masse</span>
+        </div>
+        <div class="progress-step" onclick="goToStep(5)" role="tab">
+          <span class="label" data-i18n="config.step5">Kontakt</span>
+        </div>
+      </div>
+
+      <!-- Success -->
+      <div class="config-success" id="configSuccess">
+        <div class="success-icon">
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <h3 class="success-title" data-i18n="config.success.title">Anfrage gesendet!</h3>
+        <p class="success-desc" data-i18n="config.success.desc">Vielen Dank! Wir melden uns so bald wie möglich bei dir.</p>
+      </div>
+
+      <!-- STEP 1: Produkt -->
+      <div class="config-panel active" id="step1" role="tabpanel">
+        <h3 class="step-title" data-i18n="config.step1.title">Was möchtest du konfigurieren?</h3>
+        <div class="product-grid">
+          <label class="product-option">
+            <input type="checkbox" name="product" value="suit1" />
+            <span class="product-label">
+              <svg viewBox="0 0 24 24"><path d="M12 3c-1.5 0-2.8.6-3.8 1.6L5 8v4h2v8h10v-8h2V8l-3.2-3.4A5 5 0 0 0 12 3z"/><line x1="9" y1="8" x2="15" y2="8"/></svg>
+              <span class="product-label-text" data-i18n="config.product.suit1">1-Teiler Kombi</span>
+            </span>
+          </label>
+          <label class="product-option">
+            <input type="checkbox" name="product" value="suit2" />
+            <span class="product-label">
+              <svg viewBox="0 0 24 24"><path d="M12 3c-1.5 0-2.8.6-3.8 1.6L5 8v4h2v4h10v-4h2V8l-3.2-3.4A5 5 0 0 0 12 3z"/><rect x="7" y="14" width="10" height="6" rx="1"/></svg>
+              <span class="product-label-text" data-i18n="config.product.suit2">2-Teiler Kombi</span>
+            </span>
+          </label>
+          <label class="product-option">
+            <input type="checkbox" name="product" value="boots" />
+            <span class="product-label">
+              <svg viewBox="0 0 24 24"><path d="M7 21h10v-2H7zM6 19V9l2-2h4l2 4h4v8H6z"/><line x1="6" y1="15" x2="18" y2="15"/></svg>
+              <span class="product-label-text" data-i18n="config.product.boots">Motorradstiefel</span>
+            </span>
+          </label>
+          <label class="product-option">
+            <input type="checkbox" name="product" value="gloves" />
+            <span class="product-label">
+              <svg viewBox="0 0 24 24"><path d="M18 11V8a2 2 0 0 0-4 0v3M14 8V5a2 2 0 0 0-4 0v6M10 6V5a2 2 0 0 0-4 0v8l-1-1a1.5 1.5 0 0 0-2 2l4 4a5 5 0 0 0 5 1h2a5 5 0 0 0 5-5v-3a2 2 0 0 0-4 0"/></svg>
+              <span class="product-label-text" data-i18n="config.product.gloves">Motorradhandschuhe</span>
+            </span>
+          </label>
+        </div>
+        <div class="form-nav">
+          <div></div>
+          <button class="btn-next" onclick="nextStep(1)" data-i18n="config.next">Weiter</button>
+        </div>
+      </div>
+
+      <!-- STEP 2: Material -->
+      <div class="config-panel" id="step2" role="tabpanel">
+        <h3 class="step-title" data-i18n="config.step2.title">Wähle dein Material</h3>
+        <div class="leather-grid">
+          <label class="leather-option">
+            <input type="radio" name="leather" value="cowhide" />
+            <span class="leather-label">
+              <span class="leather-name" data-i18n="config.leather.cow">Rindsleder</span>
+              <span class="leather-desc" data-i18n="config.leather.cow.desc">Robust, langlebig, klassisch</span>
+            </span>
+          </label>
+          <label class="leather-option">
+            <input type="radio" name="leather" value="kangaroo" />
+            <span class="leather-label">
+              <span class="leather-name" data-i18n="config.leather.kangaroo">Känguruleder</span>
+              <span class="leather-desc" data-i18n="config.leather.kangaroo.desc">Leicht, reissfest, Premium</span>
+            </span>
+          </label>
+        </div>
+        <div class="form-nav">
+          <button class="btn-back" onclick="prevStep(2)" data-i18n="config.back">Zurück</button>
+          <button class="btn-next" onclick="nextStep(2)" data-i18n="config.next">Weiter</button>
+        </div>
+      </div>
+
+      <!-- STEP 3: Design -->
+      <div class="config-panel" id="step3" role="tabpanel">
+        <h3 class="step-title" data-i18n="config.step3.title">Dein Design</h3>
+
+        <div class="color-row">
+          <div class="color-field">
+            <label data-i18n="config.color.primary">Primärfarbe</label>
+            <div class="color-picker-row">
+              <div class="color-swatch" style="background:#000000" data-target="colorPrimary" data-color="#000000" title="Schwarz" tabindex="0" role="button" aria-label="Schwarz"></div>
+              <div class="color-swatch" style="background:#FFFFFF;border:1px solid #3A3020" data-target="colorPrimary" data-color="#FFFFFF" title="Weiss" tabindex="0" role="button" aria-label="Weiss"></div>
+              <div class="color-swatch" style="background:#C00000" data-target="colorPrimary" data-color="#C00000" title="Rot" tabindex="0" role="button"></div>
+              <div class="color-swatch" style="background:#003399" data-target="colorPrimary" data-color="#003399" title="Blau" tabindex="0" role="button"></div>
+              <div class="color-swatch" style="background:#FFD700" data-target="colorPrimary" data-color="#FFD700" title="Gold" tabindex="0" role="button"></div>
+              <div class="color-swatch" style="background:#FF6600" data-target="colorPrimary" data-color="#FF6600" title="Orange" tabindex="0" role="button"></div>
+              <div class="color-swatch" style="background:#006600" data-target="colorPrimary" data-color="#006600" title="Grün" tabindex="0" role="button"></div>
+              <input type="color" id="colorPrimary" value="#000000" title="Eigene Farbe wählen" aria-label="Primärfarbe" />
+            </div>
+          </div>
+          <div class="color-field">
+            <label data-i18n="config.color.secondary">Sekundärfarbe</label>
+            <div class="color-picker-row">
+              <div class="color-swatch" style="background:#000000" data-target="colorSecondary" data-color="#000000" title="Schwarz" tabindex="0" role="button"></div>
+              <div class="color-swatch" style="background:#FFFFFF;border:1px solid #3A3020" data-target="colorSecondary" data-color="#FFFFFF" title="Weiss" tabindex="0" role="button"></div>
+              <div class="color-swatch" style="background:#C00000" data-target="colorSecondary" data-color="#C00000" title="Rot" tabindex="0" role="button"></div>
+              <div class="color-swatch" style="background:#003399" data-target="colorSecondary" data-color="#003399" title="Blau" tabindex="0" role="button"></div>
+              <div class="color-swatch" style="background:#FFD700" data-target="colorSecondary" data-color="#FFD700" title="Gold" tabindex="0" role="button"></div>
+              <div class="color-swatch" style="background:#FF6600" data-target="colorSecondary" data-color="#FF6600" title="Orange" tabindex="0" role="button"></div>
+              <div class="color-swatch" style="background:#C0C0C0" data-target="colorSecondary" data-color="#C0C0C0" title="Silber" tabindex="0" role="button"></div>
+              <input type="color" id="colorSecondary" value="#FFFFFF" title="Eigene Farbe wählen" aria-label="Sekundärfarbe" />
+            </div>
+          </div>
+          <div class="color-field">
+            <label data-i18n="config.color.accent">Akzentfarbe</label>
+            <div class="color-picker-row">
+              <div class="color-swatch" style="background:#000000" data-target="colorAccent" data-color="#000000" title="Schwarz" tabindex="0" role="button"></div>
+              <div class="color-swatch" style="background:#FFFFFF;border:1px solid #3A3020" data-target="colorAccent" data-color="#FFFFFF" title="Weiss" tabindex="0" role="button"></div>
+              <div class="color-swatch" style="background:#C00000" data-target="colorAccent" data-color="#C00000" title="Rot" tabindex="0" role="button"></div>
+              <div class="color-swatch" style="background:#FFD700" data-target="colorAccent" data-color="#FFD700" title="Gold" tabindex="0" role="button"></div>
+              <div class="color-swatch" style="background:#C0C0C0" data-target="colorAccent" data-color="#C0C0C0" title="Silber" tabindex="0" role="button"></div>
+              <input type="color" id="colorAccent" value="#C00000" title="Eigene Farbe wählen" aria-label="Akzentfarbe" />
+            </div>
+          </div>
+        </div>
+
+        <div class="copyright-disclaimer" role="note">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+            <line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+          <p data-i18n="config.copyright.disclaimer">Wichtig: Jegliche Logos, Markierungen oder urheberrechtlich geschützte Bilder, die du in deinem Design verwendest, geschehen vollständig auf dein eigenes Risiko. The Riders Atelier Switzerland übernimmt keine Haftung für Urheber- oder Markenschutzverletzungen. Es liegt in deiner alleinigen Verantwortung sicherzustellen, dass du das Recht zur Verwendung der eingereichten Bilder hast.</p>
+        </div>
+
+        <div class="form-group">
+          <label for="designNotes" data-i18n="config.design.notes">Design Wünsche & Besonderheiten</label>
+          <textarea id="designNotes" data-i18n-placeholder="config.design.notes.placeholder" placeholder="Beschreibe dein Wunschdesign – Logos, Streifen, Muster, Protektoren-Farben..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label data-i18n="config.photos.title">Referenzfotos hochladen</label>
+          <div class="upload-zone" id="uploadZone" tabindex="0" role="button" aria-label="Fotos hochladen">
+            <svg viewBox="0 0 24 24"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.4 6.4A5 5 0 0 0 16 4H8A6 6 0 0 0 2 10c0 1.5.5 2.9 1.4 4"/></svg>
+            <p class="upload-btn-text" data-i18n="config.photos.button">Fotos auswählen</p>
+            <p data-i18n="config.photos.drag">oder Fotos hierher ziehen</p>
+            <small data-i18n="config.photos.desc">Designs, Logos, Farbreferenzen – max. 10MB pro Datei</small>
+          </div>
+          <input type="file" id="fileInput" multiple accept="image/*,.pdf" />
+          <div class="file-preview" id="filePreview"></div>
+        </div>
+
+        <div class="form-nav">
+          <button class="btn-back" onclick="prevStep(3)" data-i18n="config.back">Zurück</button>
+          <button class="btn-next" onclick="nextStep(3)" data-i18n="config.next">Weiter</button>
+        </div>
+      </div>
+
+      <!-- STEP 4: Körpermasse (Optional) -->
+      <div class="config-panel" id="step4" role="tabpanel">
+        <h3 class="step-title" data-i18n="config.step4.title">Körpermasse <span class="step-optional" data-i18n="config.step4.optional">(Optional)</span></h3>
+        <p class="measurements-intro" data-i18n="config.measurements.intro">Die Körpermasse sind optional. Die Angabe im Voraus kann die Produktionskosten reduzieren, jedoch trägst du die volle Verantwortung für deren Richtigkeit. Wenn du es vorziehst, bieten wir einen professionellen Schneider-Messtermin an – frage uns im Kontaktschritt danach.</p>
+        <div class="measurements-grid">
+          <div class="form-group">
+            <label for="measureChest" data-i18n="config.measure.chest">A – Brustumfang</label>
+            <div class="measurement-row">
+              <input type="number" id="measureChest" min="0" step="0.5" />
+              <span class="measurement-unit">cm</span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="measureWaist" data-i18n="config.measure.waist">B – Taillenumfang</label>
+            <div class="measurement-row">
+              <input type="number" id="measureWaist" min="0" step="0.5" />
+              <span class="measurement-unit">cm</span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="measureHip" data-i18n="config.measure.hip">C – Hüftumfang</label>
+            <div class="measurement-row">
+              <input type="number" id="measureHip" min="0" step="0.5" />
+              <span class="measurement-unit">cm</span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="measureThigh" data-i18n="config.measure.thigh">D – Oberschenkelumfang</label>
+            <div class="measurement-row">
+              <input type="number" id="measureThigh" min="0" step="0.5" />
+              <span class="measurement-unit">cm</span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="measureInseam" data-i18n="config.measure.inseam">E – Schrittlänge</label>
+            <div class="measurement-row">
+              <input type="number" id="measureInseam" min="0" step="0.5" />
+              <span class="measurement-unit">cm</span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="measureArm" data-i18n="config.measure.arm">F – Armlänge (Schulter bis Handgelenk)</label>
+            <div class="measurement-row">
+              <input type="number" id="measureArm" min="0" step="0.5" />
+              <span class="measurement-unit">cm</span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="measureHeight" data-i18n="config.measure.height">G – Körpergrösse</label>
+            <div class="measurement-row">
+              <input type="number" id="measureHeight" min="0" step="0.5" />
+              <span class="measurement-unit">cm</span>
+            </div>
+          </div>
+        </div>
+        <p class="measurements-note" data-i18n="config.measurements.unit">Alle Angaben in Zentimeter.</p>
+        <div class="form-nav">
+          <button class="btn-back" onclick="prevStep(4)" data-i18n="config.back">Zurück</button>
+          <button class="btn-next" onclick="nextStep(4)" data-i18n="config.next">Weiter</button>
+        </div>
+      </div>
+
+      <!-- STEP 5: Kontakt -->
+      <div class="config-panel" id="step5" role="tabpanel">
+        <h3 class="step-title" data-i18n="config.step5.title">Deine Kontaktdaten</h3>
+        <div class="form-group">
+          <label for="contactName" data-i18n="config.name">Name *</label>
+          <input type="text" id="contactName" data-i18n-placeholder="config.name.placeholder" placeholder="Vor- und Nachname" required />
+        </div>
+        <div class="form-group">
+          <label for="contactEmail" data-i18n="config.email">E-Mail *</label>
+          <input type="email" id="contactEmail" data-i18n-placeholder="config.email.placeholder" placeholder="deine@email.ch" required />
+        </div>
+        <div class="form-group">
+          <label for="contactPhone" data-i18n="config.phone">Telefon</label>
+          <input type="tel" id="contactPhone" data-i18n-placeholder="config.phone.placeholder" placeholder="+41 79 123 45 67" />
+        </div>
+        <div class="form-group">
+          <label for="contactMessage" data-i18n="config.message">Weitere Nachrichten</label>
+          <textarea id="contactMessage" data-i18n-placeholder="config.message.placeholder" placeholder="Hast du noch weitere Fragen oder Wünsche?"></textarea>
+        </div>
+        <p class="privacy-note" data-i18n="config.privacy">Deine Daten werden ausschliesslich zur Bearbeitung deiner Anfrage verwendet.</p>
+        <div class="form-nav">
+          <button class="btn-back" onclick="prevStep(5)" data-i18n="config.back">Zurück</button>
+          <button class="btn-next" onclick="submitForm()" data-i18n="config.submit">Anfrage absenden</button>
+        </div>
+      </div>
+
+    </div><!-- /config-wrapper -->
+  </div>
+</section>
+
+<!-- ════════ SHOWROOM ════════ -->
+<section id="showroom">
+  <div class="container">
+    <div class="showroom-head fade-in">
+      <p class="section-label" data-i18n="nav.showroom">Showroom</p>
+      <h2 class="section-title" data-i18n="showroom.title">Showroom</h2>
+      <div class="gold-line"></div>
+    </div>
+    <div class="showroom-placeholder fade-in">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+      <h3 data-i18n="showroom.subtitle">Bald verfügbar</h3>
+      <p data-i18n="showroom.desc">Hier werden bald bereits verkaufte Kreationen gezeigt. Lass dich von unseren Werken inspirieren.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ CONTACT ════════ -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-inner">
+      <div class="fade-in">
+        <p class="section-label" data-i18n="nav.contact">Kontakt</p>
+        <h2 class="section-title" data-i18n="contact.title">Kontakt</h2>
+        <div class="gold-line"></div>
+        <p class="section-subtitle" data-i18n="contact.desc">Wir erstellen dir ein individuelles Angebot. Kontaktiere uns direkt via Instagram oder über den Konfigurator.</p>
+      </div>
+      <div class="fade-in">
+        <div class="price-badge">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <span data-i18n="contact.subtitle">Preise auf direkte Anfrage</span>
+        </div>
+        <div class="contact-card">
+          <h3>The Riders Atelier Switzerland</h3>
+          <p data-i18n="contact.price.note">Preise werden individuell nach Aufwand und Material besprochen.</p>
+          <div class="contact-btns">
+            <!-- TODO: Update href to https://www.instagram.com/theridersatelier.swiss/ once confirmed -->
+            <a href="#" class="btn-instagram">
+              <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+              <span data-i18n="contact.instagram">Instagram</span>
+            </a>
+            <a href="#configurator" class="btn-gold" data-i18n="contact.configure">Zum Konfigurator</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ FOOTER ════════ -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <img src="Logo/transparent_background/color1/icon/color1_icon_transparent_background.png" alt="The Riders Atelier Icon" />
+      <div class="footer-text">
+        <div data-i18n="footer.rights">© 2025 The Riders Atelier Switzerland. Alle Rechte vorbehalten.</div>
+        <div class="footer-partner" data-i18n="footer.partner">Produktionspartner: Meracioussports</div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ════════ SCRIPT ════════ -->
+<script>
+/* ── Email placeholder – update when known ── */
+const CONTACT_EMAIL = 'info@theriders-atelier.ch';
+
+/* ══ TRANSLATIONS ══ */
+const i18n = {
+  de: {
+    'nav.home':'Startseite','nav.services':'Angebot','nav.process':'Ablauf',
+    'nav.configurator':'Konfigurator','nav.showroom':'Showroom','nav.contact':'Kontakt',
+    'hero.tagline':'Massgeschneiderte Motorradausrüstung',
+    'hero.subtitle':'Dein Traum. Unsere Beratung & Koordination. Produziert von Meracioussports.',
+    'hero.cta':'Jetzt konfigurieren','hero.showroom':'Showroom ansehen',
+    'services.title':'Unser Angebot',
+    'services.subtitle':'Jedes Stück wird nach deinen individuellen Wünschen und Massen gefertigt.',
+    'services.suit1.title':'1-Teiler Kombination',
+    'services.suit1.desc':'Der klassische einteilige Motorradanzug – perfekte Passform, maximaler Schutz, dein einzigartiges Design.',
+    'services.suit2.title':'2-Teiler Kombination',
+    'services.suit2.desc':'Flexibilität und Schutz vereint. Ober- und Unterteil getrennt tragbar, perfekt aufeinander abgestimmt.',
+    'services.boots.title':'Motorradstiefel',
+    'services.boots.desc':'Massgeschneiderte Lederstiefel, die zu deinem Anzug passen – Schutz und Stil in einem.',
+    'services.gloves.title':'Motorradhandschuhe',
+    'services.gloves.desc':'Handgefertigte Lederhandschuhe, perfekt auf dein Outfit abgestimmt.',
+    'process.title':'So funktioniert\'s',
+    'process.subtitle':'Von der Idee bis zum fertigen Produkt – wir begleiten dich durch jeden Schritt.',
+    'process.step1.title':'Beratung & Konfigurator',
+    'process.step1.desc':'Teile uns deine Wünsche über den Konfigurator mit – Produkt, Leder, Farben und Design.',
+    'process.step2.title':'Design Abstimmung',
+    'process.step2.desc':'Wir besprechen dein Design und stellen sicher, dass alles deinen Vorstellungen entspricht.',
+    'process.step3.title':'Massnahme beim Schneider',
+    'process.step3.desc':'Du gehst zu unserem Schneider und wirst exakt ausgemessen – für eine perfekte Passform.',
+    'process.step4.title':'Produktion & Lieferung',
+    'process.step4.desc':'Deine Bestellung geht zu Meracioussports ins Ausland. Nach der Fertigstellung liefern wir dir dein Traumstück.',
+    'config.title':'Konfigurator','config.subtitle':'Gestalte dein individuelles Motorradequipment',
+    'config.step1':'Produkt','config.step2':'Material','config.step3':'Design','config.step4':'Masse','config.step5':'Kontakt',
+    'config.step1.title':'Was möchtest du konfigurieren?',
+    'config.product.suit1':'1-Teiler Kombi','config.product.suit2':'2-Teiler Kombi',
+    'config.product.boots':'Motorradstiefel','config.product.gloves':'Motorradhandschuhe',
+    'config.step2.title':'Wähle dein Material',
+    'config.leather.cow':'Rindsleder','config.leather.cow.desc':'Robust, langlebig, klassisch',
+    'config.leather.kangaroo':'Känguruleder','config.leather.kangaroo.desc':'Leicht, reissfest, Premium',
+    'config.step3.title':'Dein Design',
+    'config.copyright.disclaimer':'Wichtig: Jegliche Logos, Markierungen oder urheberrechtlich geschützte Bilder, die du in deinem Design verwendest, geschehen vollständig auf dein eigenes Risiko. The Riders Atelier Switzerland übernimmt keine Haftung für Urheber- oder Markenschutzverletzungen. Es liegt in deiner alleinigen Verantwortung sicherzustellen, dass du das Recht zur Verwendung der eingereichten Bilder hast.',
+    'config.color.primary':'Primärfarbe','config.color.secondary':'Sekundärfarbe','config.color.accent':'Akzentfarbe',
+    'config.design.notes':'Design Wünsche & Besonderheiten',
+    'config.design.notes.placeholder':'Beschreibe dein Wunschdesign – Logos, Streifen, Muster, Protektoren-Farben...',
+    'config.photos.title':'Referenzfotos hochladen',
+    'config.photos.desc':'Designs, Logos, Farbreferenzen – max. 10MB pro Datei',
+    'config.photos.button':'Fotos auswählen','config.photos.drag':'oder Fotos hierher ziehen',
+    'config.step4.title':'Körpermasse',
+    'config.step4.optional':'(Optional)',
+    'config.measurements.intro':'Die Körpermasse sind optional. Die Angabe im Voraus kann die Produktionskosten reduzieren, jedoch trägst du die volle Verantwortung für deren Richtigkeit. Wenn du es vorziehst, bieten wir einen professionellen Schneider-Messtermin an – frage uns im Kontaktschritt danach.',
+    'config.measurements.unit':'Alle Angaben in Zentimeter.',
+    'config.measure.chest':'A – Brustumfang',
+    'config.measure.waist':'B – Taillenumfang',
+    'config.measure.hip':'C – Hüftumfang',
+    'config.measure.thigh':'D – Oberschenkelumfang',
+    'config.measure.inseam':'E – Schrittlänge',
+    'config.measure.arm':'F – Armlänge (Schulter bis Handgelenk)',
+    'config.measure.height':'G – Körpergrösse',
+    'config.step5.title':'Deine Kontaktdaten',
+    'config.name':'Name *','config.name.placeholder':'Vor- und Nachname',
+    'config.email':'E-Mail *','config.email.placeholder':'deine@email.ch',
+    'config.phone':'Telefon','config.phone.placeholder':'+41 79 123 45 67',
+    'config.message':'Weitere Nachrichten','config.message.placeholder':'Hast du noch weitere Fragen oder Wünsche?',
+    'config.submit':'Anfrage absenden','config.privacy':'Deine Daten werden ausschliesslich zur Bearbeitung deiner Anfrage verwendet.',
+    'config.next':'Weiter','config.back':'Zurück',
+    'config.success.title':'Anfrage gesendet!',
+    'config.success.desc':'Vielen Dank! Wir melden uns so bald wie möglich bei dir. Preise erfährst du direkt von The Riders Atelier.',
+    'showroom.title':'Showroom','showroom.subtitle':'Bald verfügbar',
+    'showroom.desc':'Hier werden bald bereits verkaufte Kreationen gezeigt. Lass dich von unseren Werken inspirieren.',
+    'contact.title':'Kontakt','contact.subtitle':'Preise auf direkte Anfrage',
+    'contact.desc':'Wir erstellen dir ein individuelles Angebot. Kontaktiere uns direkt via Instagram oder über den Konfigurator.',
+    'contact.price.note':'Preise werden individuell nach Aufwand und Material besprochen.',
+    'contact.instagram':'Instagram','contact.configure':'Zum Konfigurator',
+    'footer.rights':'© 2025 The Riders Atelier Switzerland. Alle Rechte vorbehalten.',
+    'footer.partner':'Produktionspartner: Meracioussports'
+  },
+  en: {
+    'nav.home':'Home','nav.services':'Services','nav.process':'Process',
+    'nav.configurator':'Configurator','nav.showroom':'Showroom','nav.contact':'Contact',
+    'hero.tagline':'Custom Motorcycle Gear',
+    'hero.subtitle':'Your Dream. Our Consultation & Coordination. Produced by Meracioussports.',
+    'hero.cta':'Configure now','hero.showroom':'View Showroom',
+    'services.title':'Our Services',
+    'services.subtitle':'Every piece is crafted to your individual wishes and measurements.',
+    'services.suit1.title':'One-Piece Suit',
+    'services.suit1.desc':'The classic one-piece motorcycle suit – perfect fit, maximum protection, your unique design.',
+    'services.suit2.title':'Two-Piece Suit',
+    'services.suit2.desc':'Flexibility and protection combined. Top and bottom wearable separately, perfectly matched.',
+    'services.boots.title':'Motorcycle Boots',
+    'services.boots.desc':'Custom leather boots matching your suit – protection and style in one.',
+    'services.gloves.title':'Motorcycle Gloves',
+    'services.gloves.desc':'Handcrafted leather gloves, perfectly matched to your outfit.',
+    'process.title':'How It Works',
+    'process.subtitle':'From idea to finished product – we guide you through every step.',
+    'process.step1.title':'Consultation & Configurator',
+    'process.step1.desc':'Share your wishes via the configurator – product, leather, colors and design.',
+    'process.step2.title':'Design Coordination',
+    'process.step2.desc':'We discuss your design and ensure everything matches your vision.',
+    'process.step3.title':'Tailor Measurement',
+    'process.step3.desc':'Visit our tailor for precise measurements – for a perfect fit.',
+    'process.step4.title':'Production & Delivery',
+    'process.step4.desc':'Your order goes to Meracioussports abroad. After completion we deliver your dream piece.',
+    'config.title':'Configurator','config.subtitle':'Design your individual motorcycle equipment',
+    'config.step1':'Product','config.step2':'Material','config.step3':'Design','config.step4':'Measurements','config.step5':'Contact',
+    'config.step1.title':'What would you like to configure?',
+    'config.product.suit1':'One-Piece Suit','config.product.suit2':'Two-Piece Suit',
+    'config.product.boots':'Motorcycle Boots','config.product.gloves':'Motorcycle Gloves',
+    'config.step2.title':'Choose Your Material',
+    'config.leather.cow':'Cowhide','config.leather.cow.desc':'Robust, durable, classic',
+    'config.leather.kangaroo':'Kangaroo Leather','config.leather.kangaroo.desc':'Light, tear-resistant, premium',
+    'config.step3.title':'Your Design',
+    'config.copyright.disclaimer':'Important: Any logos, brand marks, or copyrighted images included in your design are used entirely at your own risk. The Riders Atelier Switzerland accepts no liability for copyright or trademark infringements. It is your sole responsibility to ensure you have the right to use any submitted imagery.',
+    'config.color.primary':'Primary Color','config.color.secondary':'Secondary Color','config.color.accent':'Accent Color',
+    'config.design.notes':'Design Wishes & Specifics',
+    'config.design.notes.placeholder':'Describe your desired design – logos, stripes, patterns, protector colors...',
+    'config.photos.title':'Upload Reference Photos',
+    'config.photos.desc':'Designs, logos, color references – max. 10MB per file',
+    'config.photos.button':'Select Photos','config.photos.drag':'or drag photos here',
+    'config.step4.title':'Body Measurements',
+    'config.step4.optional':'(Optional)',
+    'config.measurements.intro':'Body measurements are optional. Providing them in advance can reduce production costs, but you take full responsibility for their accuracy. If you prefer, we offer a professional tailor measurement appointment — ask us about this in the contact step.',
+    'config.measurements.unit':'All measurements in centimetres.',
+    'config.measure.chest':'A – Chest Circumference',
+    'config.measure.waist':'B – Waist Circumference',
+    'config.measure.hip':'C – Hip Circumference',
+    'config.measure.thigh':'D – Thigh Circumference',
+    'config.measure.inseam':'E – Inseam Length',
+    'config.measure.arm':'F – Arm Length (Shoulder to Wrist)',
+    'config.measure.height':'G – Total Height',
+    'config.step5.title':'Your Contact Details',
+    'config.name':'Name *','config.name.placeholder':'First and Last Name',
+    'config.email':'Email *','config.email.placeholder':'your@email.com',
+    'config.phone':'Phone','config.phone.placeholder':'+41 79 123 45 67',
+    'config.message':'Additional Message','config.message.placeholder':'Any further questions or wishes?',
+    'config.submit':'Send Request','config.privacy':'Your data is used exclusively for processing your request.',
+    'config.next':'Next','config.back':'Back',
+    'config.success.title':'Request Sent!',
+    'config.success.desc':'Thank you! We will get back to you as soon as possible. Prices can be obtained directly from The Riders Atelier.',
+    'showroom.title':'Showroom','showroom.subtitle':'Coming Soon',
+    'showroom.desc':'Our sold creations will be showcased here soon. Get inspired by our work.',
+    'contact.title':'Contact','contact.subtitle':'Prices on Request',
+    'contact.desc':'We create an individual offer for you. Contact us directly via Instagram or through the configurator.',
+    'contact.price.note':'Prices are discussed individually based on effort and material.',
+    'contact.instagram':'Instagram','contact.configure':'Go to Configurator',
+    'footer.rights':'© 2025 The Riders Atelier Switzerland. All rights reserved.',
+    'footer.partner':'Production Partner: Meracioussports'
+  },
+  fr: {
+    'nav.home':'Accueil','nav.services':'Services','nav.process':'Processus',
+    'nav.configurator':'Configurateur','nav.showroom':'Showroom','nav.contact':'Contact',
+    'hero.tagline':'Équipement Moto Sur Mesure',
+    'hero.subtitle':'Votre Rêve. Notre Conseil & Coordination. Produit par Meracioussports.',
+    'hero.cta':'Configurer maintenant','hero.showroom':'Voir le Showroom',
+    'services.title':'Nos Services',
+    'services.subtitle':'Chaque pièce est fabriquée selon vos souhaits et mesures individuels.',
+    'services.suit1.title':'Combinaison 1 Pièce',
+    'services.suit1.desc':'La combinaison moto classique – coupe parfaite, protection maximale, votre design unique.',
+    'services.suit2.title':'Combinaison 2 Pièces',
+    'services.suit2.desc':'Flexibilité et protection combinées. Haut et bas portables séparément, parfaitement assortis.',
+    'services.boots.title':'Bottes Moto',
+    'services.boots.desc':'Bottes en cuir sur mesure assorties à votre combinaison – protection et style en un.',
+    'services.gloves.title':'Gants Moto',
+    'services.gloves.desc':'Gants en cuir artisanaux, parfaitement assortis à votre tenue.',
+    'process.title':'Comment Ça Marche',
+    'process.subtitle':"De l'idée au produit fini – nous vous guidons à chaque étape.",
+    'process.step1.title':'Consultation & Configurateur',
+    'process.step1.desc':'Partagez vos souhaits via le configurateur – produit, cuir, couleurs et design.',
+    'process.step2.title':'Coordination du Design',
+    'process.step2.desc':'Nous discutons de votre design et nous assurons que tout correspond à votre vision.',
+    'process.step3.title':'Prise de Mesures',
+    'process.step3.desc':'Vous vous rendez chez notre tailleur pour des mesures précises – pour un ajustement parfait.',
+    'process.step4.title':'Production & Livraison',
+    'process.step4.desc':"Votre commande part chez Meracioussports à l'étranger. Après fabrication, nous livrons votre pièce de rêve.",
+    'config.title':'Configurateur','config.subtitle':'Concevez votre équipement moto individuel',
+    'config.step1':'Produit','config.step2':'Matériau','config.step3':'Design','config.step4':'Mensurations','config.step5':'Contact',
+    'config.step1.title':'Que souhaitez-vous configurer?',
+    'config.product.suit1':'Combinaison 1 Pièce','config.product.suit2':'Combinaison 2 Pièces',
+    'config.product.boots':'Bottes Moto','config.product.gloves':'Gants Moto',
+    'config.step2.title':'Choisissez Votre Matériau',
+    'config.leather.cow':'Cuir de Vache','config.leather.cow.desc':'Robuste, durable, classique',
+    'config.leather.kangaroo':'Cuir de Kangourou','config.leather.kangaroo.desc':'Léger, résistant, premium',
+    'config.step3.title':'Votre Design',
+    'config.copyright.disclaimer':"Important : Tous les logos, marques ou images protégées par le droit d'auteur inclus dans votre design sont utilisés entièrement à vos propres risques. The Riders Atelier Switzerland n'accepte aucune responsabilité pour les violations de droits d'auteur ou de marques déposées. Il vous incombe exclusivement de vous assurer que vous avez le droit d'utiliser toute image soumise.",
+    'config.color.primary':'Couleur Principale','config.color.secondary':'Couleur Secondaire','config.color.accent':'Couleur Accent',
+    'config.design.notes':'Souhaits de Design & Particularités',
+    'config.design.notes.placeholder':'Décrivez votre design souhaité – logos, rayures, motifs, couleurs protecteurs...',
+    'config.photos.title':'Photos de Référence',
+    'config.photos.desc':'Designs, logos, références couleurs – max. 10MB par fichier',
+    'config.photos.button':'Sélectionner des Photos','config.photos.drag':'ou glissez des photos ici',
+    'config.step4.title':'Mensurations Corporelles',
+    'config.step4.optional':'(Optionnel)',
+    'config.measurements.intro':"Les mensurations corporelles sont optionnelles. Les fournir à l'avance peut réduire les coûts de production, mais vous assumez l'entière responsabilité de leur exactitude. Si vous préférez, nous proposons un rendez-vous de prise de mesures avec un tailleur professionnel — renseignez-vous à ce sujet dans l'étape de contact.",
+    'config.measurements.unit':'Toutes les mesures en centimètres.',
+    'config.measure.chest':'A – Tour de Poitrine',
+    'config.measure.waist':'B – Tour de Taille',
+    'config.measure.hip':'C – Tour de Hanches',
+    'config.measure.thigh':'D – Tour de Cuisse',
+    'config.measure.inseam':"E – Longueur d'Entrejambe",
+    'config.measure.arm':'F – Longueur de Bras (Épaule au Poignet)',
+    'config.measure.height':'G – Taille Totale',
+    'config.step5.title':'Vos Coordonnées',
+    'config.name':'Nom *','config.name.placeholder':'Prénom et Nom',
+    'config.email':'E-Mail *','config.email.placeholder':'votre@email.ch',
+    'config.phone':'Téléphone','config.phone.placeholder':'+41 79 123 45 67',
+    'config.message':'Message Supplémentaire','config.message.placeholder':"Avez-vous d'autres questions ou souhaits?",
+    'config.submit':'Envoyer la Demande','config.privacy':'Vos données sont utilisées exclusivement pour traiter votre demande.',
+    'config.next':'Suivant','config.back':'Retour',
+    'config.success.title':'Demande Envoyée!',
+    'config.success.desc':'Merci! Nous vous contacterons dans les plus brefs délais.',
+    'showroom.title':'Showroom','showroom.subtitle':'Bientôt Disponible',
+    'showroom.desc':'Nos créations vendues seront présentées ici bientôt. Laissez-vous inspirer.',
+    'contact.title':'Contact','contact.subtitle':'Prix sur Demande',
+    'contact.desc':'Nous créons une offre individuelle pour vous. Contactez-nous via Instagram ou via le configurateur.',
+    'contact.price.note':"Les prix sont discutés individuellement selon l'effort et le matériau.",
+    'contact.instagram':'Instagram','contact.configure':'Vers le Configurateur',
+    'footer.rights':'© 2025 The Riders Atelier Switzerland. Tous droits réservés.',
+    'footer.partner':'Partenaire de Production: Meracioussports'
+  },
+  it: {
+    'nav.home':'Home','nav.services':'Servizi','nav.process':'Processo',
+    'nav.configurator':'Configuratore','nav.showroom':'Showroom','nav.contact':'Contatto',
+    'hero.tagline':'Abbigliamento Moto Su Misura',
+    'hero.subtitle':'Il Tuo Sogno. La Nostra Consulenza & Coordinazione. Prodotto da Meracioussports.',
+    'hero.cta':'Configura ora','hero.showroom':'Vedi il Showroom',
+    'services.title':'I Nostri Servizi',
+    'services.subtitle':'Ogni pezzo è realizzato secondo i tuoi desideri e misure individuali.',
+    'services.suit1.title':'Tuta Intera',
+    'services.suit1.desc':'La classica tuta moto intera – vestibilità perfetta, protezione massima, il tuo design unico.',
+    'services.suit2.title':'Tuta Due Pezzi',
+    'services.suit2.desc':'Flessibilità e protezione unite. Giacca e pantaloni indossabili separatamente, perfettamente abbinati.',
+    'services.boots.title':'Stivali Moto',
+    'services.boots.desc':'Stivali in pelle su misura abbinati alla tua tuta – protezione e stile in uno.',
+    'services.gloves.title':'Guanti Moto',
+    'services.gloves.desc':'Guanti in pelle artigianali, perfettamente abbinati al tuo outfit.',
+    'process.title':'Come Funziona',
+    'process.subtitle':"Dall'idea al prodotto finito – ti guidiamo in ogni passo.",
+    'process.step1.title':'Consulenza & Configuratore',
+    'process.step1.desc':'Condividi i tuoi desideri tramite il configuratore – prodotto, pelle, colori e design.',
+    'process.step2.title':'Coordinamento del Design',
+    'process.step2.desc':'Discutiamo il tuo design e ci assicuriamo che tutto corrisponda alla tua visione.',
+    'process.step3.title':'Misurazione dal Sarto',
+    'process.step3.desc':'Visiti il nostro sarto per misure precise – per una vestibilità perfetta.',
+    'process.step4.title':'Produzione & Consegna',
+    'process.step4.desc':"Il tuo ordine va a Meracioussports all'estero. Dopo la finitura consegniamo il tuo pezzo da sogno.",
+    'config.title':'Configuratore','config.subtitle':'Progetta il tuo equipaggiamento moto individuale',
+    'config.step1':'Prodotto','config.step2':'Materiale','config.step3':'Design','config.step4':'Misure','config.step5':'Contatto',
+    'config.step1.title':'Cosa vuoi configurare?',
+    'config.product.suit1':'Tuta Intera','config.product.suit2':'Tuta Due Pezzi',
+    'config.product.boots':'Stivali Moto','config.product.gloves':'Guanti Moto',
+    'config.step2.title':'Scegli il tuo Materiale',
+    'config.leather.cow':'Pelle Bovina','config.leather.cow.desc':'Robusta, duratura, classica',
+    'config.leather.kangaroo':'Pelle di Canguro','config.leather.kangaroo.desc':'Leggera, resistente, premium',
+    'config.step3.title':'Il Tuo Design',
+    'config.copyright.disclaimer':"Importante: Qualsiasi logo, marchio o immagine protetta da copyright inclusa nel tuo design viene utilizzata interamente a tuo rischio. The Riders Atelier Switzerland non si assume alcuna responsabilità per violazioni di copyright o marchi registrati. È tua esclusiva responsabilità assicurarti di avere il diritto di utilizzare qualsiasi immagine inviata.",
+    'config.color.primary':'Colore Principale','config.color.secondary':'Colore Secondario','config.color.accent':'Colore Accento',
+    'config.design.notes':'Desideri di Design & Particolarità',
+    'config.design.notes.placeholder':'Descrivi il tuo design desiderato – loghi, strisce, motivi, colori protezioni...',
+    'config.photos.title':'Foto di Riferimento',
+    'config.photos.desc':'Design, loghi, riferimenti colori – max. 10MB per file',
+    'config.photos.button':'Seleziona Foto','config.photos.drag':'o trascina foto qui',
+    'config.step4.title':'Misure Corporee',
+    'config.step4.optional':'(Opzionale)',
+    'config.measurements.intro':"Le misure corporee sono opzionali. Fornirle in anticipo può ridurre i costi di produzione, ma ti assumi la piena responsabilità della loro accuratezza. Se preferisci, offriamo un appuntamento professionale per la presa delle misure dal sarto — chiedici nel passaggio di contatto.",
+    'config.measurements.unit':'Tutte le misure in centimetri.',
+    'config.measure.chest':'A – Circonferenza Torace',
+    'config.measure.waist':'B – Circonferenza Vita',
+    'config.measure.hip':'C – Circonferenza Fianchi',
+    'config.measure.thigh':'D – Circonferenza Coscia',
+    'config.measure.inseam':'E – Lunghezza Interno Gamba',
+    'config.measure.arm':'F – Lunghezza Braccio (Spalla al Polso)',
+    'config.measure.height':'G – Altezza Totale',
+    'config.step5.title':'I Tuoi Dati di Contatto',
+    'config.name':'Nome *','config.name.placeholder':'Nome e Cognome',
+    'config.email':'E-Mail *','config.email.placeholder':'tua@email.ch',
+    'config.phone':'Telefono','config.phone.placeholder':'+41 79 123 45 67',
+    'config.message':'Messaggio Aggiuntivo','config.message.placeholder':'Hai altre domande o desideri?',
+    'config.submit':'Invia Richiesta','config.privacy':'I tuoi dati vengono utilizzati esclusivamente per elaborare la tua richiesta.',
+    'config.next':'Avanti','config.back':'Indietro',
+    'config.success.title':'Richiesta Inviata!',
+    'config.success.desc':'Grazie! Ti contatteremo al più presto.',
+    'showroom.title':'Showroom','showroom.subtitle':'Prossimamente',
+    'showroom.desc':'Le nostre creazioni vendute saranno presto presentate qui.',
+    'contact.title':'Contatto','contact.subtitle':'Prezzi su Richiesta',
+    'contact.desc':"Creiamo un'offerta individuale per te. Contattaci via Instagram o tramite il configuratore.",
+    'contact.price.note':'I prezzi vengono discussi individualmente in base all\'impegno e al materiale.',
+    'contact.instagram':'Instagram','contact.configure':'Vai al Configuratore',
+    'footer.rights':'© 2025 The Riders Atelier Switzerland. Tutti i diritti riservati.',
+    'footer.partner':'Partner di Produzione: Meracioussports'
+  }
+};
+
+/* ══ LANGUAGE ══ */
+let currentLang = 'de';
+
+function setLang(lang) {
+  currentLang = lang;
+  document.documentElement.lang = lang;
+  document.getElementById('currentLang').textContent = lang.toUpperCase();
+
+  /* text nodes */
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (i18n[lang][key]) el.textContent = i18n[lang][key];
+  });
+  /* placeholders */
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+    const key = el.getAttribute('data-i18n-placeholder');
+    if (i18n[lang][key]) el.placeholder = i18n[lang][key];
+  });
+
+  /* dropdown active state */
+  document.querySelectorAll('#langDropdown button').forEach(btn => {
+    btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+  });
+  document.querySelectorAll('[data-mobile-lang]').forEach(btn => {
+    btn.classList.toggle('active', btn.getAttribute('data-mobile-lang') === lang);
+  });
+
+  closeLangDropdown();
+}
+
+/* ══ LANG DROPDOWN ══ */
+const langBtn = document.getElementById('langBtn');
+const langDropdown = document.getElementById('langDropdown');
+langBtn.addEventListener('click', () => {
+  const open = langDropdown.classList.toggle('open');
+  langBtn.setAttribute('aria-expanded', open);
+});
+document.addEventListener('click', e => {
+  if (!langBtn.contains(e.target) && !langDropdown.contains(e.target)) {
+    closeLangDropdown();
+  }
+});
+function closeLangDropdown() {
+  langDropdown.classList.remove('open');
+  langBtn.setAttribute('aria-expanded', 'false');
+}
+
+/* ══ HAMBURGER / MOBILE MENU ══ */
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+hamburger.addEventListener('click', () => {
+  const open = hamburger.classList.toggle('open');
+  mobileMenu.classList.toggle('open', open);
+  document.body.style.overflow = open ? 'hidden' : '';
+});
+function closeMobile() {
+  hamburger.classList.remove('open');
+  mobileMenu.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+/* ══ NAVBAR SCROLL ══ */
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 40);
+}, { passive: true });
+
+/* ══ MULTI-STEP FORM ══ */
+let currentStep = 1;
+
+function goToStep(step) {
+  if (step > currentStep) return; /* only allow back-navigation from progress bar */
+  showStep(step);
+}
+
+function nextStep(from) {
+  if (from === 5) { submitForm(); return; }
+  showStep(from + 1);
+}
+function prevStep(from) { showStep(from - 1); }
+
+function showStep(step) {
+  document.querySelectorAll('.config-panel').forEach(p => p.classList.remove('active'));
+  const panel = document.getElementById('step' + step);
+  if (panel) { panel.classList.add('active'); currentStep = step; }
+
+  document.querySelectorAll('.progress-step').forEach((s, i) => {
+    s.classList.remove('active', 'done');
+    if (i + 1 === step) s.classList.add('active');
+    else if (i + 1 < step) s.classList.add('done');
+  });
+
+  document.getElementById('configurator').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+/* ══ COLOR SWATCHES ══ */
+document.querySelectorAll('.color-swatch').forEach(sw => {
+  sw.addEventListener('click', () => {
+    const targetId = sw.getAttribute('data-target');
+    const color = sw.getAttribute('data-color');
+    document.getElementById(targetId).value = color;
+    /* deselect siblings */
+    sw.closest('.color-picker-row').querySelectorAll('.color-swatch').forEach(s => s.classList.remove('selected'));
+    sw.classList.add('selected');
+  });
+  sw.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); sw.click(); } });
+});
+
+/* ══ FILE UPLOAD ══ */
+const uploadZone = document.getElementById('uploadZone');
+const fileInput  = document.getElementById('fileInput');
+const filePreview = document.getElementById('filePreview');
+let uploadedFiles = [];
+
+uploadZone.addEventListener('click', () => fileInput.click());
+uploadZone.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fileInput.click(); } });
+
+uploadZone.addEventListener('dragover', e => { e.preventDefault(); uploadZone.classList.add('drag-over'); });
+uploadZone.addEventListener('dragleave', () => uploadZone.classList.remove('drag-over'));
+uploadZone.addEventListener('drop', e => {
+  e.preventDefault(); uploadZone.classList.remove('drag-over');
+  handleFiles(e.dataTransfer.files);
+});
+fileInput.addEventListener('change', () => handleFiles(fileInput.files));
+
+function handleFiles(files) {
+  Array.from(files).forEach(file => {
+    if (file.size > 10 * 1024 * 1024) return;
+    uploadedFiles.push(file);
+    if (file.type.startsWith('image/')) {
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const img = document.createElement('img');
+        img.src = ev.target.result; img.className = 'file-thumb';
+        img.alt = file.name; filePreview.appendChild(img);
+      };
+      reader.readAsDataURL(file);
+    } else {
+      const span = document.createElement('div');
+      span.className = 'file-name'; span.textContent = file.name;
+      filePreview.appendChild(span);
+    }
+  });
+}
+
+/* ══ FORM SUBMIT ══ */
+function submitForm() {
+  const name  = document.getElementById('contactName').value.trim();
+  const email = document.getElementById('contactEmail').value.trim();
+  if (!name || !email) {
+    document.getElementById('contactName').focus();
+    return;
+  }
+
+  const products = [...document.querySelectorAll('input[name="product"]:checked')].map(i => i.value).join(', ') || '–';
+  const leather  = document.querySelector('input[name="leather"]:checked')?.value || '–';
+  const primary  = document.getElementById('colorPrimary').value;
+  const secondary= document.getElementById('colorSecondary').value;
+  const accent   = document.getElementById('colorAccent').value;
+  const notes    = document.getElementById('designNotes').value.trim();
+  const phone    = document.getElementById('contactPhone').value.trim();
+  const message  = document.getElementById('contactMessage').value.trim();
+
+  const mChest  = document.getElementById('measureChest').value.trim();
+  const mWaist  = document.getElementById('measureWaist').value.trim();
+  const mHip    = document.getElementById('measureHip').value.trim();
+  const mThigh  = document.getElementById('measureThigh').value.trim();
+  const mInseam = document.getElementById('measureInseam').value.trim();
+  const mArm    = document.getElementById('measureArm').value.trim();
+  const mHeight = document.getElementById('measureHeight').value.trim();
+  const measureLines = [
+    mChest  ? `A – Brustumfang:          ${mChest} cm`  : null,
+    mWaist  ? `B – Taillenumfang:        ${mWaist} cm`  : null,
+    mHip    ? `C – Hüftumfang:           ${mHip} cm`    : null,
+    mThigh  ? `D – Oberschenkelumfang:   ${mThigh} cm`  : null,
+    mInseam ? `E – Schrittlänge:         ${mInseam} cm` : null,
+    mArm    ? `F – Armlänge:             ${mArm} cm`    : null,
+    mHeight ? `G – Körpergrösse:         ${mHeight} cm` : null,
+  ].filter(Boolean);
+  const measurements = measureLines.length ? measureLines.join('\n') : 'Nicht angegeben';
+
+  const t = i18n[currentLang];
+  const subj = encodeURIComponent('Anfrage – The Riders Atelier Switzerland');
+  const body = encodeURIComponent(
+`== The Riders Atelier – Konfigurationsanfrage ==
+
+Name:     ${name}
+E-Mail:   ${email}
+Telefon:  ${phone || '–'}
+
+Produkt:        ${products}
+Lederart:       ${leather}
+Primärfarbe:    ${primary}
+Sekundärfarbe:  ${secondary}
+Akzentfarbe:    ${accent}
+
+Design-Wünsche:
+${notes || '–'}
+
+Körpermasse:
+${measurements}
+
+Weitere Nachrichten:
+${message || '–'}
+
+---
+Gesendet über den Konfigurator auf theriders-atelier.ch
+Hinweis: Referenzfotos bitte separat per E-Mail anhängen.
+`);
+
+  window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subj}&body=${body}`;
+
+  /* Show success */
+  document.querySelector('.config-wrapper').style.display = 'none';
+  const success = document.getElementById('configSuccess');
+  success.classList.add('show');
+  if (t['config.success.title']) success.querySelector('[data-i18n="config.success.title"]').textContent = t['config.success.title'];
+  if (t['config.success.desc'])  success.querySelector('[data-i18n="config.success.desc"]').textContent  = t['config.success.desc'];
+}
+
+/* ══ INTERSECTION OBSERVER (fade-in + gold-line) ══ */
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+}, { threshold: 0.12 });
+
+/* Stagger siblings within the same grid/container */
+document.querySelectorAll('.fade-in').forEach(el => {
+  const siblings = [...el.parentElement.children].filter(c => c.classList.contains('fade-in'));
+  const idx = siblings.indexOf(el);
+  if (idx > 0) el.style.transitionDelay = (idx * 120) + 'ms';
+  observer.observe(el);
+});
+
+/* Gold-line grow animation */
+document.querySelectorAll('.gold-line').forEach(el => observer.observe(el));
+
+/* ══ HERO PARALLAX ══ */
+(function () {
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReduced) return;
+  const logo = document.querySelector('.hero-logo');
+  if (!logo) return;
+  let raf = null;
+  function applyParallax() {
+    logo.style.transform = 'translateY(' + (window.scrollY * 0.3) + 'px)';
+    raf = null;
+  }
+  window.addEventListener('scroll', () => {
+    if (!raf) raf = requestAnimationFrame(applyParallax);
+  }, { passive: true });
+})();
+
+/* ══ INIT ══ */
+setLang('de');
+</script>
+</body>
+</html>
